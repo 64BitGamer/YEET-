@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b634g43ldguna"]
+
+[ext_resource type="PackedScene" uid="uid://chygqen5q3w4l" path="res://scenes/player.tscn" id="1_o5qli"]
+
+[node name="Main" type="Node2D" unique_id=292020967]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=450160148]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=230089443]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Player" parent="CanvasLayer" unique_id=1162015889 instance=ExtResource("1_o5qli")]
+position = Vector2(595, 309)
