@@ -11,3 +11,6 @@ func _physics_process(_delta: float) -> void:
 	
 	velocity = direction * speed
 	move_and_slide()
+	
+	if Input.is_action_just_pressed("hit_up"):
+		pass #CHANGE THIS
