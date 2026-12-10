@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 var player_running = false
 @export var speed: float = 350.0
+@onready var animation_player = $Bat/BatSprite/AnimationPlayer
 
 func _ready() -> void:
 	pass
@@ -18,6 +19,20 @@ func _physics_process(_delta: float) -> void:
 	else:
 		$PlayerSprite.play("run")
 		var player_running = true
-		
+
 	if Input.is_action_just_pressed("hit_up"):
-		pass #CHANGE THIS
+		animation_player.play("hit_up")
+		await animation_player.animation_finished
+		animation_player.play("RESET")
+	elif Input.is_action_just_pressed("hit_down"):
+		animation_player.play("hit_down")
+		await animation_player.animation_finished
+		animation_player.play("RESET")
+	elif Input.is_action_just_pressed("hit_right"):
+		animation_player.play("hit_right")
+		await animation_player.animation_finished
+		animation_player.play("RESET")
+	elif Input.is_action_just_pressed("hit_left"):
+		animation_player.play("hit_left")
+		await animation_player.animation_finished
+		animation_player.play("RESET")
