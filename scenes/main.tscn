@@ -4,16 +4,27 @@
 
 [node name="Main" type="Node2D" unique_id=292020967]
 
+[node name="Player" parent="." unique_id=1162015889 instance=ExtResource("1_o5qli")]
+speed = 850.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1290586022]
+zoom = Vector2(0.25, 0.25)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=450160148]
+layer = -1
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=230089443]
 z_index = -1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2304.0
+offset_top = -1296.0
+offset_right = -1074.9888
+offset_bottom = -592.60876
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1.9353123, 1.9180233)
+size_flags_horizontal = 4
+size_flags_vertical = 4
 color = Color(0, 0, 0, 1)
-
-[node name="Player" parent="CanvasLayer" unique_id=1162015889 instance=ExtResource("1_o5qli")]
-position = Vector2(595, 309)
