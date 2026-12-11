@@ -42,6 +42,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_jdujd"]
 radius = 64.00781
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdujd"]
+size = Vector2(8, 4)
+
 [sub_resource type="Animation" id="Animation_qhqgy"]
 length = 0.001
 tracks/0/type = "value"
@@ -79,6 +82,30 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(16, 16)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Area2D/CollisionShape2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(8, 8)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Area2D/CollisionShape2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_dqkch"]
@@ -446,5 +473,14 @@ z_index = 2
 scale = Vector2(16, 16)
 texture = ExtResource("4_dqkch")
 
+[node name="Area2D" type="Area2D" parent="Bat/BatSprite" unique_id=60836383]
+scale = Vector2(0.125, 0.125)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bat/BatSprite/Area2D" unique_id=1349546004]
+scale = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_jdujd")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Bat/BatSprite" unique_id=335801236]
 libraries/ = SubResource("AnimationLibrary_smehm")
+
+[connection signal="body_entered" from="Bat/BatSprite/Area2D" to="." method="_on_area_2d_body_entered"]

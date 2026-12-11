@@ -3,6 +3,8 @@ extends CharacterBody2D
 @export var speed: float = 350.0
 @onready var animation_player = $Bat/BatSprite/AnimationPlayer
 
+signal dead()
+
 func _ready() -> void:
 	pass
 
@@ -33,3 +35,8 @@ func _physics_process(_delta: float) -> void:
 		animation_player.play("hit_left")
 		await animation_player.animation_finished
 		animation_player.play("RESET")
+
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("zombie"):
+		body.queue_free()

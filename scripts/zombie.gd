@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var speed = 300.0
 @onready var zombie_sprite = $ZombieSprite
 @onready var is_ready = false
+@onready var zombie = $"."
 
 func _on_ready_up_timer_timeout() -> void:
 	is_ready = true
