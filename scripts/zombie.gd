@@ -2,10 +2,18 @@ extends CharacterBody2D
 
 @onready var player_position = $"../Player"
 @export var speed = 300.0
+@onready var zombie_sprite = $ZombieSprite
+@onready var is_ready = false
 
+func _on_ready_up_timer_timeout() -> void:
+	is_ready = true
+	zombie_sprite.play("run")
 
 func _physics_process(_delta: float) -> void:
 	var direction = (player_position.global_position - global_position).normalized()
 	velocity = speed * direction
 	
-	move_and_slide()
+	if is_ready == true:
+		move_and_slide()
+	else:
+		pass

@@ -2,6 +2,11 @@
 
 [ext_resource type="Texture2D" uid="uid://ct1cg2e5l6dkm" path="res://sprites/characters/SimpleZombie.png" id="1_1vlb3"]
 [ext_resource type="Script" uid="uid://dplgtv1klp4ge" path="res://scripts/zombie.gd" id="1_httt1"]
+[ext_resource type="Texture2D" uid="uid://f4vi38eonnsi" path="res://sprites/other/SimpleXMark.png" id="2_xepks"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gx57"]
+atlas = ExtResource("2_xepks")
+region = Rect2(0, 0, 8, 8)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_httt1"]
 atlas = ExtResource("1_1vlb3")
@@ -13,6 +18,14 @@ region = Rect2(16, 0, 8, 8)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ah6fr"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gx57")
+}],
+"loop": 1,
+"name": &"ready_up",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_httt1")
@@ -36,9 +49,12 @@ script = ExtResource("1_httt1")
 scale = Vector2(16, 16)
 sprite_frames = SubResource("SpriteFrames_ah6fr")
 animation = &"run"
-autoplay = "run"
-frame = 1
-frame_progress = 0.229401
+autoplay = "ready_up"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1419391979]
 shape = SubResource("CircleShape2D_jdujd")
+
+[node name="ReadyUpTimer" type="Timer" parent="." unique_id=588055865]
+autostart = true
+
+[connection signal="timeout" from="ReadyUpTimer" to="." method="_on_ready_up_timer_timeout"]
