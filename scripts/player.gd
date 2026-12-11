@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-var player_running = false
 @export var speed: float = 350.0
 @onready var animation_player = $Bat/BatSprite/AnimationPlayer
 
@@ -15,10 +14,8 @@ func _physics_process(_delta: float) -> void:
 
 	if direction == Vector2.ZERO:
 		$PlayerSprite.play("idle")
-		var player_running = false
 	else:
 		$PlayerSprite.play("run")
-		var player_running = true
 
 	if Input.is_action_just_pressed("hit_up"):
 		animation_player.play("hit_up")

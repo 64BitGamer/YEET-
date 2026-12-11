@@ -427,12 +427,11 @@ motion_mode = 1
 script = ExtResource("1_g2els")
 
 [node name="PlayerSprite" type="AnimatedSprite2D" parent="." unique_id=247335935]
-z_index = 1
+z_index = 3
 scale = Vector2(16, 16)
 sprite_frames = SubResource("SpriteFrames_dqkch")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.8734602
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=694577120]
 scale = Vector2(0.5, 0.5)
@@ -443,6 +442,7 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("3_qhqgy")
 
 [node name="BatSprite" type="Sprite2D" parent="Bat" unique_id=1645433065]
+z_index = 2
 scale = Vector2(16, 16)
 texture = ExtResource("4_dqkch")
 
