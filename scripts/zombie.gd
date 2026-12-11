@@ -5,10 +5,26 @@ extends CharacterBody2D
 @onready var zombie_sprite = $ZombieSprite
 @onready var is_ready = false
 @onready var zombie = $"."
+@onready var zombie_spawn_timer: Timer = $"../ZombieSpawnTimer"
+var wait_time = 1
+var timer_runs = 0
+var timer_runs_needed = 10
+
+func determine_wait_time():
+	if timer_runs >= timer_runs_needed:
+		wait_time *= .5
+		timer_runs = 0
+		timer_runs_needed += 10
+		print("New spawn interval: ", wait_time)
 
 func _on_ready_up_timer_timeout() -> void:
-	is_ready = true
-	zombie_sprite.play("run")
+	determine_wait_time()
+	zombie_spawn_timer.start(wait_time)
+	timer_runs += 1
+	
+	if is_ready == false:
+		is_ready = true
+		zombie_sprite.play("run")
 
 func _physics_process(_delta: float) -> void:
 	var direction = (player_position.global_position - global_position).normalized()
