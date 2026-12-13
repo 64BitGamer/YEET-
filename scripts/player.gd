@@ -2,41 +2,70 @@ extends CharacterBody2D
 
 @export var speed: float = 350.0
 @onready var animation_player = $Bat/BatSprite/AnimationPlayer
+var player_dead = false
+var health = 3
+var invincible = false
+@onready var health_bar = $HealthBar
+@onready var canvas_layer = get_node("../CanvasLayer")
+@onready var game_over = canvas_layer.get_node("GameOver")
 
-signal dead()
-
-func _ready() -> void:
-	pass
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("reset") and player_dead == true:
+			get_tree().reload_current_scene()
+	
+	if health == 3:
+		health_bar.play("three")
+	elif health == 2:
+		health_bar.play("two")
+	elif health == 1:
+		health_bar.play("one")
+	else:
+		health_bar.play("zero")
+		
+	if player_dead == true:
+		canvas_layer.layer = 1
+		game_over.visible = true
 
 func _physics_process(_delta: float) -> void:
-	var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	if player_dead == false:
+		var direction: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
-	velocity = direction * speed
-	move_and_slide()
+		velocity = direction * speed
+		move_and_slide()
 
-	if direction == Vector2.ZERO:
-		$PlayerSprite.play("idle")
-	else:
-		$PlayerSprite.play("run")
+		if direction == Vector2.ZERO:
+			$PlayerSprite.play("idle")
+		else:
+			$PlayerSprite.play("run")
 
-	if Input.is_action_just_pressed("hit_up"):
-		animation_player.play("hit_up")
-		await animation_player.animation_finished
-		animation_player.play("RESET")
-	elif Input.is_action_just_pressed("hit_down"):
-		animation_player.play("hit_down")
-		await animation_player.animation_finished
-		animation_player.play("RESET")
-	elif Input.is_action_just_pressed("hit_right"):
-		animation_player.play("hit_right")
-		await animation_player.animation_finished
-		animation_player.play("RESET")
-	elif Input.is_action_just_pressed("hit_left"):
-		animation_player.play("hit_left")
-		await animation_player.animation_finished
-		animation_player.play("RESET")
-
+		if Input.is_action_just_pressed("hit_up"):
+			animation_player.play("hit_up")
+			await animation_player.animation_finished
+			animation_player.play("RESET")
+		elif Input.is_action_just_pressed("hit_down"):
+			animation_player.play("hit_down")
+			await animation_player.animation_finished
+			animation_player.play("RESET")
+		elif Input.is_action_just_pressed("hit_right"):
+			animation_player.play("hit_right")
+			await animation_player.animation_finished
+			animation_player.play("RESET")
+		elif Input.is_action_just_pressed("hit_left"):
+			animation_player.play("hit_left")
+			await animation_player.animation_finished
+			animation_player.play("RESET")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("zombie"):
 		body.queue_free()
+
+func _on_hit_box_body_entered(body: Node2D) -> void:
+	if body.is_in_group("zombie") and invincible == false:
+		health -= 1
+		invincible = true
+		$HealthCooldown.start()
+		if health <= 0:
+			player_dead = true
+
+func _on_health_cooldown_timeout() -> void:
+	invincible = false

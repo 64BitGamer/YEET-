@@ -8,19 +8,17 @@ extends CharacterBody2D
 @onready var zombie_spawn_timer: Timer = $"../ZombieSpawnTimer"
 var wait_time = 1
 var timer_runs = 0
-var timer_runs_needed = 10
+@export var timer_runs_needed = 10
 
-func determine_wait_time():
+func _on_ready_up_timer_timeout() -> void:
+	timer_runs += 1
+	
 	if timer_runs >= timer_runs_needed:
 		wait_time *= .5
 		timer_runs = 0
-		timer_runs_needed += 10
-		print("New spawn interval: ", wait_time)
-
-func _on_ready_up_timer_timeout() -> void:
-	determine_wait_time()
+		print("Wait Time: ", wait_time)
+		
 	zombie_spawn_timer.start(wait_time)
-	timer_runs += 1
 	
 	if is_ready == false:
 		is_ready = true
