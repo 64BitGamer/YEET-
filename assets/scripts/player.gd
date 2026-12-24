@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var speed: float = 350.0
-@onready var animation_player = $Bat/BatSprite/AnimationPlayer
+@onready var bat_animation_player = $Bat/BatSprite/AnimationPlayer
 var player_dead = false
 var health = 3
 var invincible = false
@@ -39,21 +39,21 @@ func _physics_process(_delta: float) -> void:
 			$PlayerSprite.play("run")
 
 		if Input.is_action_just_pressed("hit_up"):
-			animation_player.play("hit_up")
-			await animation_player.animation_finished
-			animation_player.play("RESET")
+			bat_animation_player.play("hit_up")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
 		elif Input.is_action_just_pressed("hit_down"):
-			animation_player.play("hit_down")
-			await animation_player.animation_finished
-			animation_player.play("RESET")
+			bat_animation_player.play("hit_down")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
 		elif Input.is_action_just_pressed("hit_right"):
-			animation_player.play("hit_right")
-			await animation_player.animation_finished
-			animation_player.play("RESET")
+			bat_animation_player.play("hit_right")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
 		elif Input.is_action_just_pressed("hit_left"):
-			animation_player.play("hit_left")
-			await animation_player.animation_finished
-			animation_player.play("RESET")
+			bat_animation_player.play("hit_left")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("zombie"):
@@ -61,11 +61,14 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 
 func _on_hit_box_body_entered(body: Node2D) -> void:
 	if body.is_in_group("zombie") and invincible == false:
-		health -= 1
-		invincible = true
-		$HealthCooldown.start()
-		if health <= 0:
-			player_dead = true
+		var zombie_animation = body.get_node("ZombieSprite")
+		
+		if zombie_animation.animation == "run":
+			health -= 1
+			invincible = true
+			$HealthCooldown.start()
+			if health <= 0:
+				player_dead = true
 
 func _on_health_cooldown_timeout() -> void:
 	invincible = false

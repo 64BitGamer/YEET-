@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b1pgsqktgff0s"]
 
-[ext_resource type="Texture2D" uid="uid://ct1cg2e5l6dkm" path="res://sprites/characters/SimpleZombie.png" id="1_1vlb3"]
-[ext_resource type="Script" uid="uid://dplgtv1klp4ge" path="res://scripts/zombie.gd" id="1_httt1"]
-[ext_resource type="Texture2D" uid="uid://f4vi38eonnsi" path="res://sprites/other/SimpleXMark.png" id="2_xepks"]
+[ext_resource type="Texture2D" uid="uid://ct1cg2e5l6dkm" path="res://assets/sprites/characters/SimpleZombie.png" id="1_1vlb3"]
+[ext_resource type="Script" uid="uid://dplgtv1klp4ge" path="res://assets/scripts/zombie.gd" id="1_httt1"]
+[ext_resource type="Texture2D" uid="uid://f4vi38eonnsi" path="res://assets/sprites/other/SimpleXMark.png" id="2_xepks"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4gx57"]
 atlas = ExtResource("2_xepks")
