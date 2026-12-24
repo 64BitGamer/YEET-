@@ -344,6 +344,7 @@ hit_right={
 "script": null
 )]
 }
+<<<<<<< HEAD
 reset={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
@@ -365,6 +366,8 @@ reset={
 "script": null
 )]
 }
+=======
+>>>>>>> parent of 1c9441b (1.0)
 
 [physics]
 
