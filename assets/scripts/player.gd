@@ -5,11 +5,15 @@ extends CharacterBody2D
 var player_dead = false
 var health = 3
 var invincible = false
+var survival_time: float = 0.0
 @onready var health_bar = $HealthBar
 @onready var canvas_layer = get_node("../CanvasLayer")
 @onready var game_over = canvas_layer.get_node("GameOver")
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if player_dead == false:
+		survival_time += delta
+	
 	if Input.is_action_just_pressed("reset") and player_dead == true:
 			get_tree().reload_current_scene()
 	
@@ -24,7 +28,7 @@ func _process(_delta: float) -> void:
 		
 	if player_dead == true:
 		canvas_layer.layer = 1
-		game_over.visible = true
+		game_over.text = "Game Over! Press R to reset.\nSurvival Time: " + format_time(survival_time)
 
 func _physics_process(_delta: float) -> void:
 	if player_dead == false:
@@ -72,3 +76,9 @@ func _on_hit_box_body_entered(body: Node2D) -> void:
 
 func _on_health_cooldown_timeout() -> void:
 	invincible = false
+
+func format_time(time: float) -> String:
+	var minutes = int(time) / 60
+	var seconds = int(time) % 60
+
+	return "%02d:%02d" % [minutes, seconds]
