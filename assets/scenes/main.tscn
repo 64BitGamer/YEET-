@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b634g43ldguna"]
 
-<<<<<<< HEAD:assets/scenes/main.tscn
 [ext_resource type="PackedScene" uid="uid://chygqen5q3w4l" path="res://assets/scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://b574j0taw782h" path="res://assets/scripts/main.gd" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://8uuq8h2gk8lr" path="res://assets/sprites/other/SimpleArena.png" id="2_0wfyh"]
@@ -57,17 +56,19 @@ animations = [{
 "name": &"zero",
 "speed": 5.0
 }]
-=======
-[ext_resource type="PackedScene" uid="uid://chygqen5q3w4l" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://b574j0taw782h" path="res://scripts/main.gd" id="1_sugp2"]
-[ext_resource type="Texture2D" uid="uid://8uuq8h2gk8lr" path="res://sprites/other/SimpleArena.png" id="2_0wfyh"]
->>>>>>> parent of 1c9441b (1.0):scenes/main.tscn
 
 [node name="Main" type="Node2D" unique_id=292020967]
 script = ExtResource("1_sugp2")
 
 [node name="Player" parent="." unique_id=1162015889 instance=ExtResource("1_o5qli")]
 speed = 850.0
+
+[node name="HealthBar" type="AnimatedSprite2D" parent="Player" unique_id=346788186]
+position = Vector2(1864, -976.0001)
+scale = Vector2(15, 15)
+sprite_frames = SubResource("SpriteFrames_d1sei")
+animation = &"zero"
+autoplay = "three"
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1290586022]
 zoom = Vector2(0.25, 0.25)
@@ -89,9 +90,30 @@ grow_vertical = 2
 scale = Vector2(1.9353123, 1.9180233)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-color = Color(0, 0, 0, 1)
+color = Color(0.12591085, 0.12591085, 0.12591082, 1)
+
+[node name="GameOver" type="Label" parent="CanvasLayer" unique_id=1254582590]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -24.5
+offset_right = 128.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("4_tbgi4")
+text = "You Died
+Press R to Reset"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Arena" type="Node2D" parent="." unique_id=709617939]
+z_index = -2
 
 [node name="ArenaSprite" type="Sprite2D" parent="Arena" unique_id=1448170340]
 z_index = -1
@@ -99,13 +121,17 @@ scale = Vector2(90, 90)
 texture = ExtResource("2_0wfyh")
 
 [node name="ZombieSpawnTimer" type="Timer" parent="." unique_id=787850159]
-<<<<<<< HEAD:assets/scenes/main.tscn
 autostart = true
 
 [node name="ZombieSpawnRateTimer" type="Timer" parent="." unique_id=1482734258]
-=======
->>>>>>> parent of 1c9441b (1.0):scenes/main.tscn
 autostart = true
+
+[node name="Border" type="StaticBody2D" parent="." unique_id=1297045773]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Border" unique_id=1395488333]
+position = Vector2(-2880, 0)
+build_mode = 1
+polygon = PackedVector2Array(0, 0, 0, -448, 88, -448, 88, -808, 184, -808, 184, -1080, 272, -1080, 272, -1264, 360, -1264, 360, -1440, 448, -1440, 448, -1528, 544, -1528, 544, -1712, 632, -1712, 632, -1800, 720, -1800, 720, -1888, 808, -1888, 808, -1984, 896, -1984, 896, -2072, 992, -2072, 992, -2160, 1080, -2160, 1080, -2248, 1168, -2248, 1168, -2336, 1352, -2336, 1352, -2432, 1440, -2432, 1440, -2520, 1624, -2520, 1624, -2608, 1800, -2608, 1800, -2704, 2072, -2704, 2072, -2792, 2432, -2792, 2432, -2880, 3328, -2880, 3328, -2792, 3688, -2792, 3688, -2704, 3960, -2704, 3960, -2608, 4136, -2608, 4136, -2520, 4320, -2520, 4320, -2432, 4408, -2432, 4408, -2336, 4592, -2336, 4592, -2248, 4680, -2248, 4680, -2160, 4768, -2160, 4768, -2072, 4864, -2072, 4864, -1976, 4952, -1976, 4952, -1976, 4952, -1888, 5040, -1888, 5040, -1800, 5128, -1800, 5128, -1704, 5224, -1704, 5224, -1528, 5312, -1528, 5312, -1440, 5400, -1440, 5400, -1256, 5488, -1256, 5488, -1080, 5584, -1080, 5584, -808, 5672, -808, 5672, -448, 5760, -448, 5760, 448, 5672, 448, 5672, 808, 5584, 808, 5584, 1080, 5488, 1080, 5488, 1264, 5400, 1264, 5400, 1440, 5312, 1440, 5312, 1528, 5216, 1528, 5216, 1712, 5128, 1712, 5128, 1800, 5040, 1800, 5040, 1888, 4952, 1888, 4952, 1984, 4856, 1984, 4856, 2072, 4768, 2072, 4768, 2160, 4680, 2160, 4680, 2248, 4592, 2248, 4592, 2336, 4408, 2336, 4408, 2432, 4320, 2432, 4320, 2520, 4136, 2520, 4136, 2608, 3960, 2608, 3960, 2704, 3688, 2704, 3688, 2792, 3328, 2792, 3328, 2880, 2424, 2880, 2424, 2784, 2064, 2784, 2064, 2696, 1800, 2696, 1800, 2608, 1616, 2608, 1616, 2520, 1440, 2520, 1440, 2432, 1352, 2432, 1352, 2336, 1168, 2336, 1168, 2248, 1080, 2248, 1080, 2160, 992, 2160, 992, 2072, 904, 2072, 904, 1984, 808, 1984, 808, 1888, 720, 1888, 720, 1800, 632, 1800, 632, 1712, 544, 1712, 544, 1528, 448, 1528, 448, 1440, 360, 1440, 360, 1256, 272, 1256, 272, 1080, 176, 1080, 176, 808, 88, 808, 88, 448, 0, 448)
 
 [connection signal="timeout" from="ZombieSpawnTimer" to="." method="_on_zombie_spawn_timer_timeout"]
 [connection signal="timeout" from="ZombieSpawnRateTimer" to="." method="_on_zombie_spawn_rate_timer_timeout"]
