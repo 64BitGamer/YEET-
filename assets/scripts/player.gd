@@ -28,6 +28,7 @@ func _process(delta: float) -> void:
 		
 	if player_dead == true:
 		canvas_layer.layer = 1
+		$"../CanvasLayer/GameOver".visible = true
 		game_over.text = "Game Over! Press R to reset.\nSurvival Time: " + format_time(survival_time)
 
 func _physics_process(_delta: float) -> void:
@@ -42,6 +43,27 @@ func _physics_process(_delta: float) -> void:
 		else:
 			$PlayerSprite.play("run")
 
+
+		var hit_direction = Vector2(
+		int(Input.is_action_pressed("hit_right")) - int(Input.is_action_pressed("hit_left")),
+		int(Input.is_action_pressed("hit_down")) - int(Input.is_action_pressed("hit_up")))
+
+		if hit_direction == Vector2(1, -1):
+			bat_animation_player.play("hit_up_right")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
+		elif hit_direction == Vector2(-1, -1):
+			bat_animation_player.play("hit_up_left")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
+		elif hit_direction == Vector2(1, 1):
+			bat_animation_player.play("hit_down_right")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
+		elif hit_direction == Vector2(-1, 1):
+			bat_animation_player.play("hit_down_left")
+			await bat_animation_player.animation_finished
+			bat_animation_player.play("RESET")
 		if Input.is_action_just_pressed("hit_up"):
 			bat_animation_player.play("hit_up")
 			await bat_animation_player.animation_finished
@@ -58,6 +80,7 @@ func _physics_process(_delta: float) -> void:
 			bat_animation_player.play("hit_left")
 			await bat_animation_player.animation_finished
 			bat_animation_player.play("RESET")
+		
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("zombie"):

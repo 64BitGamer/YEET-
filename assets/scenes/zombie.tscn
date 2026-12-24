@@ -39,7 +39,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jdujd"]
-radius = 48.0
+radius = 56.0
 
 [node name="Zombie" type="CharacterBody2D" unique_id=753678951 groups=["zombie"]]
 motion_mode = 1

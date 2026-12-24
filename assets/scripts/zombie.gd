@@ -9,8 +9,6 @@ extends CharacterBody2D
 var wait_time = 1
 
 func _on_ready_up_timer_timeout() -> void:
-
-	zombie_spawn_timer.start(wait_time)
 	
 	if is_ready == false:
 		is_ready = true

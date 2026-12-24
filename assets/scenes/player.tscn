@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://byorxsfor0qej" path="res://assets/sprites/other/SimpleBat.png" id="4_dqkch"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ah6fr"]
-radius = 64.49806
+radius = 56.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jdujd"]
 radius = 64.00781

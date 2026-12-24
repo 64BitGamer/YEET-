@@ -3,7 +3,6 @@ extends Node2D
 var zombie_scene = preload("res://assets/scenes/zombie.tscn")
 var zombie_spawn_postion = Vector2(1000, 1000)
 
-var wait_time = 1
 var timer_runs = 0
 @export var timer_runs_needed = 10
 
@@ -16,10 +15,14 @@ func _on_zombie_spawn_timer_timeout() -> void:
 	add_child(zombie)
 	generate_position()
 	zombie.global_position = zombie_spawn_postion
-	
+
+func _on_zombie_spawn_rate_timer_timeout() -> void:
 	timer_runs += 1
+	print("Timer runs: ", timer_runs)
 	
 	if timer_runs >= timer_runs_needed:
-		wait_time *= .5
+		$ZombieSpawnTimer.wait_time *= 0.9
+		$ZombieSpawnRateTimer.wait_time *= 0.9
 		timer_runs = 0
-		print("Wait Time: ", wait_time)
+		timer_runs_needed += 10
+		print("Spawn timer: ", $ZombieSpawnTimer.wait_time)
